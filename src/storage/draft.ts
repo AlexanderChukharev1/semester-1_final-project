@@ -1,7 +1,7 @@
 // Черновик формы в localStorage. R4.
 import { isRecord } from '../domain/validation.ts'
 
-const STORAGE_KEY = 'museum-routes.draft'
+const STORAGE_KEY = 'museum-routes.draft:defense'
 
 export interface Draft {
   itemId: string | null
