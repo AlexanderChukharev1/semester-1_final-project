@@ -22,7 +22,7 @@ export async function routeBookings(
     }
 
     if (req.method === 'POST') {
-      const input = validateNewBooking(await readJson(req))
+      const input = validateNewBooking(await readJson(req), 3)
 
       const items = await readItems()
       const item = items.find(item => item.id === input.itemId)

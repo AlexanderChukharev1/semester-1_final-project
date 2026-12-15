@@ -32,7 +32,8 @@ export function filterItems(
   const search = filters.search.trim().toLowerCase()
 
   return items.filter(item => {
-    const matchesSearch = item.title.toLowerCase().includes(search)
+    const matchesSearch = item.title.toLowerCase().includes(search) || 
+    item.description.toLowerCase().includes(search)
 
     const matchesCategory =
       filters.category === 'all' ||

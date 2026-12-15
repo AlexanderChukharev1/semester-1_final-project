@@ -64,6 +64,7 @@ export function parseFormQuantity(value: unknown): number {
 
 export function validateNewBooking(
   value: unknown,
+  maxQuantity = MAX_QUANTITY,
 ): NewBooking & { comment: string } {
   if (!isRecord(value)) {
     throw new ValidationError('Ожидается объект заявки.')
@@ -96,10 +97,10 @@ export function validateNewBooking(
     )
   }
 
-  if (!isValidQuantity(quantity)) {
+  if (!isValidQuantity(quantity) || quantity > maxQuantity) {
     throw new BookingFieldError(
       'quantity',
-      `Количество мест: от ${MIN_QUANTITY} до ${MAX_QUANTITY}.`,
+      `Количество мест: от ${MIN_QUANTITY} до ${maxQuantity}.`,
     )
   }
 

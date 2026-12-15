@@ -116,6 +116,13 @@ export function initController(): void {
   const emailInput = getElement('email', HTMLInputElement)
   const quantityInput = getElement('quantity', HTMLInputElement)
   const commentInput = getElement('comment', HTMLTextAreaElement)
+  const commentCount = getElement('comment-count', HTMLSpanElement)
+
+  function updateCommentCount(): void {
+    commentCount.textContent = String(commentInput.value.length)
+  }
+
+  commentInput.addEventListener('input', updateCommentCount)
 
   const submitButton = getElement('submit-booking', HTMLButtonElement)
   const saveDraftButton = getElement('save-draft', HTMLButtonElement)
@@ -469,6 +476,7 @@ export function initController(): void {
       emailInput.value = draft.email
       quantityInput.value = draft.quantity
       commentInput.value = draft.comment
+      updateCommentCount()
 
       setMessage(
         storageMessage,
@@ -533,6 +541,7 @@ export function initController(): void {
 
   function clearForm(keepSelection: boolean): void {
     form.reset()
+    updateCommentCount()
     quantityInput.value = '1'
 
     clearFieldErrors()
@@ -813,7 +822,7 @@ export function initController(): void {
     })
   })
 
-  catalogList.addEventListener('item-select', event => {
+  catalogList.addEventListener('defense-select', event => {
     if (mutation !== null) return
     if (!(event instanceof CustomEvent)) return
 

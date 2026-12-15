@@ -132,7 +132,7 @@ export class ItemCard extends HTMLElement {
     if (!this.current) return
 
     this.dispatchEvent(
-      new CustomEvent('item-select', {
+      new CustomEvent('defense-select', {
         detail: { id: this.current.id },
         bubbles: true,
         composed: true,

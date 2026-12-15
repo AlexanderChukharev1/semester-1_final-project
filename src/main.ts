@@ -41,8 +41,8 @@ app.innerHTML = `
 
       <div class="catalog__filters">
         <label class="field" for="search">
-          Поиск по названию
-          <input id="search" type="search" placeholder="Название экскурсии" />
+          Поиск по названию или описанию
+          <input id="search" type="search" placeholder="Название экскурсии или описание" />
         </label>
 
         <label class="field" for="category">
@@ -137,7 +137,7 @@ app.innerHTML = `
             <p id="quantity-error" class="field-error" aria-live="polite"></p>
 
             <label class="field" for="comment">
-              Комментарий
+              <span>Комментарий: <span id="comment-count">0</span> / ${MAX_COMMENT_LENGTH}</span>
               <textarea
                 id="comment"
                 name="comment"
