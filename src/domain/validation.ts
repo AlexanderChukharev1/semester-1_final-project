@@ -100,7 +100,7 @@ export function validateNewBooking(
   if (!isValidQuantity(quantity) || quantity > maxQuantity) {
     throw new BookingFieldError(
       'quantity',
-      `Количество мест: от ${MIN_QUANTITY} до ${MAX_QUANTITY}.`,
+      `Количество мест: от ${MIN_QUANTITY} до ${maxQuantity}.`,
     )
   }
 

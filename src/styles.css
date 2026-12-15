@@ -369,12 +369,17 @@ textarea:focus-visible {
 }
 
 @media (max-width: 480px) {
-  .booking__actions {
-    flex-direction: column;
+  .booking__form {
     gap: 12px;
   }
 
-  .booking__actions .button {
+  .booking__actions {
+    flex-direction: column-reverse;
+    gap: 12px;
+  }
+
+  .booking__actions .button,
+  #submit-booking {
     width: 100%;
   }
 }

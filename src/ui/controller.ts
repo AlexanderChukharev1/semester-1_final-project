@@ -476,6 +476,7 @@ export function initController(): void {
       emailInput.value = draft.email
       quantityInput.value = draft.quantity
       commentInput.value = draft.comment
+      updateCommentCount()
 
       setMessage(
         storageMessage,
@@ -540,6 +541,7 @@ export function initController(): void {
 
   function clearForm(keepSelection: boolean): void {
     form.reset()
+    updateCommentCount()
     quantityInput.value = '1'
 
     clearFieldErrors()
